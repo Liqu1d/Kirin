@@ -1,0 +1,5 @@
+mcp>=2.0,<3.0
+gradio>=6.0,<7.0
+litellm>=1.0
+python-dotenv>=1.0
+pandas>=2.0
