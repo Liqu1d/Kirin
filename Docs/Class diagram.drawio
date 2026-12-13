@@ -1,0 +1,179 @@
+<mxfile host="app.diagrams.net" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36">
+  <diagram id="9f46799a-70d6-7492-0946-bef42562c5a5" name="Pagina-1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="OnrPNxh2HNQF9_gDTjA9-1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;labelBackgroundColor=none;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;module: server.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;server&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;DB_PATH: str {readOnly}&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;BOZZE_IN_ATTESA: dict&lt;br&gt;&lt;/u&gt;+ &lt;u&gt;mcp: MCPServer&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;log: Logger&lt;/u&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;get_db(): sqlite3.Connection&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;get_ruolo(ruolo_id: int) -&amp;gt; str {&quot;kirin://ruoli/{ruolo_id}&quot;} [resource]&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;get_permessi() -&amp;gt; str {&quot;kirin://permessi&quot;} [resource]&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;get_permesso(permesso_id: int) -&amp;gt; str {&quot;kirin://permessi/{permesso_id}&quot;} [resource]&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;get_conflitti() -&amp;gt; str {&quot;kirin://policy/conflitti&quot;} [resource]&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;calcola_delta_accessi(dipendente_id: int, ruoli_target: Optional&amp;lt;list&amp;lt;str&amp;gt;&amp;gt; = None&lt;/u&gt;&lt;u style=&quot;background-color: transparent; color: light-dark(rgb(57, 60, 86), rgb(182, 184, 207));&quot;&gt;)&lt;/u&gt;&lt;u style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(182, 184, 207));&quot;&gt; -&amp;gt; str [tool]&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(182, 184, 207));&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ &lt;/span&gt;&lt;u style=&quot;background-color: transparent;&quot;&gt;prepara_richieste_accessi(dipendente_id: int, permessi_ids: list&amp;lt;str&amp;gt;, azione: str = &quot;CONCESSIONE&quot;) -&amp;gt; str [tool]&lt;/u&gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(182, 184, 207));&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ &lt;/span&gt;&lt;u style=&quot;background-color: transparent;&quot;&gt;conferma_richieste_accessi(dipendente_id: int) -&amp;gt; str [tool]&lt;/u&gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;verifica_offboarding(dipendente_id: int) -&amp;gt; str [tool]&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;cerca_dipendente(nome: str = &quot;&quot;, email: str = &quot;&quot;) -&amp;gt; str [tool]&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;verifica_richieste_dipendente(dipendente_id: int, permessi_ids: Optional&amp;lt;list&amp;lt;str&amp;gt;&amp;gt; = None, azione: Optional&amp;lt;str&amp;gt; = None) -&amp;gt; str [tool]&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- &lt;u&gt;_get_richieste_esistenti(cur: Cursor, dipendente_id: int,&amp;nbsp;&lt;/u&gt;&lt;u style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;permessi_ids: Optional&amp;lt;list&amp;lt;str&amp;gt;&amp;gt; = None, azione: Optional&amp;lt;str&amp;gt; = None) -&amp;gt; list&amp;lt;dict&amp;gt; [tool]&lt;/u&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="300" width="795" x="1045" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="6vhsUqbmzfhJjPq8fC-w-2" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;database: SQLite&amp;gt;&amp;gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/i&gt;&lt;b&gt;KirinDB&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Dipendenti&lt;br&gt;Ruoli&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Permessi&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Dipendenti_Ruoli&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Dipendenti_Permessi&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Ruoli_Permessi&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Permessi_Incompatibili&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Richieste_Accesso&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Registro_Operazioni&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="190" x="1488" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="6vhsUqbmzfhJjPq8fC-w-3" edge="1" parent="1" source="OnrPNxh2HNQF9_gDTjA9-1" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.665;exitY=1.016;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.454;entryY=-0.018;entryDx=0;entryDy=0;entryPerimeter=0;" target="6vhsUqbmzfhJjPq8fC-w-2" value="Interroga tramite SQLite3">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="1390" y="1385" as="sourcePoint" />
+            <mxPoint x="1690" y="1455" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6vhsUqbmzfhJjPq8fC-w-4" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;module: ui_gradio.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;UI Gradio&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ &lt;u&gt;LOG_DIR: str {readonly}&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ &lt;u&gt;LOG_FILE: str&amp;nbsp;&lt;/u&gt;&lt;u style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;{readonly}&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin: 0px 0px 0px 4px;&quot;&gt;+ &lt;u&gt;CSS: str&amp;nbsp;&lt;/u&gt;&lt;u style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;{readonly}&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;log: Logger&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ &lt;u&gt;finestra&lt;/u&gt;&lt;/span&gt;&lt;u style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;: gradio.Blocks&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;-&amp;nbsp;&lt;u&gt;_log_file_handler:&amp;nbsp;&lt;/u&gt;&lt;u style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;logging.FileHandler&lt;/u&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+&amp;nbsp;&lt;u style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;avvio_sessione(): async tuple&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+&amp;nbsp;&lt;u style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;invia_msg(messaggio: str, storico: list, sessione: Optional&amp;lt;SessioneUI&amp;gt;): async generator&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;applica_impostazioni(max_turni: int, sessione: Optional&amp;lt;SessioneUI&amp;gt;): str&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;nuova_chat(sessione: Optional&amp;lt;SessionUI&amp;gt;): tuple&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;scarica_log(): str&lt;/u&gt;&lt;br&gt;-&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;u&gt;_&lt;/u&gt;&lt;/span&gt;&lt;u style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;gestisci_sessione_mcp(harness: KirinHarness, pronto: Event, chiudi: Event, errore: list&amp;lt;Exception&amp;gt;) : async None&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- &lt;u&gt;_chiudi_sessione(sessione: Optional&amp;lt;SessionUI&amp;gt;): None&lt;/u&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="250" width="660" x="300" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;dict&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Sessione&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ harness: KirinHarness&amp;nbsp;&lt;br&gt;+ chiudi:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;asyncio.Event&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ task:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;asyncio.Task&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ loop:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;asyncio.AbstractEventLoop&lt;/span&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="120" width="200" x="354" y="387.95000000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;align=left;verticalAlign=top;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;curveGeometry=1;curved=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" value="gradio.State">
+          <mxGeometry relative="1" x="-0.0045" y="-34" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="454" y="300" as="sourcePoint" />
+            <mxPoint x="454" y="387.83" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-3" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-2" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.2708" as="geometry">
+            <mxPoint x="24" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-4" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-2" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.2708" as="geometry">
+            <mxPoint x="6" y="47" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-10" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;KirinHarness&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ server_script_path: str&lt;br&gt;+ llm: LLMProvider&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;stack:&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;AsyncExitStack&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ session:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Optional&amp;lt;ClientSession&amp;gt;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;= None&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ mcp_tools:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;list&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;= []&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ schema_tools:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;list&amp;lt;dict&amp;gt;&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;= []&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ messaggi:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;list&amp;lt;dict&amp;gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ turni_max: int&amp;nbsp; = 100&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ __init__(provider_llm: Optional&amp;lt;LLMProvider&amp;gt; = None, server_path: str = SERVER_PATH): None&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ resetta_chat(): none&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ connessione(): async None&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ chiudi_connessione(): async None&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ leggi_risorsa(uri: str): async str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ chiedi(msg_utente: str, callback: Optional&amp;lt;Callable&amp;gt; = None): async str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- _lancia_tool(nome_tool: str, arg_tool: dict): async str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- _chiama_llm(messaggi: list&amp;lt;dict&amp;gt;, tools: list&amp;lt;dict&amp;gt;): async dict&lt;/p&gt;" vertex="1">
+          <mxGeometry height="280" width="540" x="380" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-11" edge="1" parent="1" source="6vhsUqbmzfhJjPq8fC-w-4" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.459;entryY=-0.009;entryDx=0;entryDy=0;entryPerimeter=0;" target="LF30smXn3DmuQQ-nJ1hK-10" value="Crea un&#39;istanza&amp;nbsp;&lt;div&gt;per sessione browser&lt;/div&gt;">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="750" y="430" as="sourcePoint" />
+            <mxPoint x="910" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-13" edge="1" parent="1" source="LF30smXn3DmuQQ-nJ1hK-1" style="endArrow=none;html=1;endSize=12;startArrow=diamond;startSize=14;startFill=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.137;entryY=-0.008;entryDx=0;entryDy=0;entryPerimeter=0;endFill=0;" target="LF30smXn3DmuQQ-nJ1hK-10" value="harness">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="560" as="sourcePoint" />
+            <mxPoint x="780" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-14" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-13" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="0..n" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-30" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-15" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-13" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9457" as="geometry">
+            <mxPoint x="-18" y="-27" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-16" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;module: harness.py&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Harness&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;PROMPT_SISTEMA: str {readOnly}&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;SERVER_PATH: str {readOnly}&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;log: Logger&lt;/u&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="260" x="723" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-19" edge="1" parent="1" source="LF30smXn3DmuQQ-nJ1hK-16" style="endArrow=none;html=1;endSize=12;startArrow=diamond;startSize=14;startFill=1;align=left;verticalAlign=bottom;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.874;entryY=0.004;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endFill=0;entryPerimeter=0;" target="LF30smXn3DmuQQ-nJ1hK-10" value="definisce">
+          <mxGeometry relative="1" x="0.2134" y="-21" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="910" y="560" as="sourcePoint" />
+            <mxPoint x="1050" y="569" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-20" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;LLMProvider&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ model: str&lt;br&gt;+ apikey:&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Optional&amp;lt;str&amp;gt;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ apibase: Optional&amp;lt;str&amp;gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ ultimo_uso: Optional&amp;lt;Usage&amp;gt; = None&lt;/span&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ __init__(model: Optional&amp;lt;str&amp;gt; = None, apikey: Optional&amp;lt;str&amp;gt; = None, apibase: Optional&amp;lt;str&amp;gt;): None&lt;br&gt;+ genera(messages: list&amp;lt;dict&amp;gt;, tools: list&amp;lt;dict&amp;gt;): async dict&lt;/p&gt;" vertex="1">
+          <mxGeometry height="140" width="550" x="1081" y="588" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-23" edge="1" parent="1" source="LF30smXn3DmuQQ-nJ1hK-10" style="endArrow=none;html=1;endSize=12;startArrow=diamond;startSize=14;startFill=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endFill=0;entryX=-0.001;entryY=0.606;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.997;exitY=0.192;exitDx=0;exitDy=0;exitPerimeter=0;" target="LF30smXn3DmuQQ-nJ1hK-20" value="llm">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1200" y="930" as="sourcePoint" />
+            <mxPoint x="560" y="1020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-24" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-23" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="20" y="-28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-25" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-23" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9957" as="geometry">
+            <mxPoint x="-10" y="-25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-26" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;library&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;litellm&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ &lt;u&gt;acompletion(model: str, messages: list&amp;lt;dict&amp;gt;, tools: Optional&amp;lt;list&amp;lt;dict&amp;gt;&amp;gt;, **kwargs): async ModelResponse&lt;/u&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="100" width="590" x="1064.5" y="387.95" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-27" edge="1" parent="1" source="LF30smXn3DmuQQ-nJ1hK-20" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.478;exitY=-0.021;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.472;entryY=1.006;entryDx=0;entryDy=0;entryPerimeter=0;" target="LF30smXn3DmuQQ-nJ1hK-26" value="acompletion()">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="1761" y="830" as="sourcePoint" />
+            <mxPoint x="1921" y="830" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-28" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;mcp&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;ClientSession&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ initialize(): async InitializeResult&lt;br&gt;+ list_tool(): async ListToolsResult&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ call_tool(name: str, arguments: dict): async CallToolResult&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ read_resource(uri: str) async ReadResourceResult&lt;/p&gt;" vertex="1">
+          <mxGeometry height="140" width="330" x="1131" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-30" edge="1" parent="1" source="LF30smXn3DmuQQ-nJ1hK-10" style="endArrow=open;html=1;endSize=12;startArrow=none;startSize=14;startFill=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.996;exitY=0.886;exitDx=0;exitDy=0;exitPerimeter=0;entryX=-0.005;entryY=0.556;entryDx=0;entryDy=0;entryPerimeter=0;" target="LF30smXn3DmuQQ-nJ1hK-28" value="session">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1150" y="950" as="sourcePoint" />
+            <mxPoint x="1310" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-31" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-30" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-32" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-30" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.961" as="geometry">
+            <mxPoint x="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-33" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;contextlib&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;AsyncExitStack&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ enter_async_context(cm: AbstractAsyncContextManager): async Any&lt;br&gt;+ aclose(): async None&lt;/p&gt;" vertex="1">
+          <mxGeometry height="110" width="400" x="264" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-34" edge="1" parent="1" source="LF30smXn3DmuQQ-nJ1hK-10" style="endArrow=none;html=1;endSize=12;startArrow=diamond;startSize=14;startFill=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.479;entryY=-0.008;entryDx=0;entryDy=0;entryPerimeter=0;endFill=0;exitX=0.133;exitY=1.001;exitDx=0;exitDy=0;exitPerimeter=0;" target="LF30smXn3DmuQQ-nJ1hK-33" value="exti_stack">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1090" y="911.86" as="sourcePoint" />
+            <mxPoint x="1170" y="990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-35" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-34" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.9037" as="geometry">
+            <mxPoint x="4" y="9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-36" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-34" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="13" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-37" edge="1" parent="1" source="LF30smXn3DmuQQ-nJ1hK-28" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.316;entryY=-0.004;entryDx=0;entryDy=0;entryPerimeter=0;" target="OnrPNxh2HNQF9_gDTjA9-1" value="MCP via stdio&lt;div&gt;(sottoprocesso server.py)&lt;/div&gt;">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="1220" y="1030" as="sourcePoint" />
+            <mxPoint x="1380" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-38" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;mcp&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;MCPServer&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ resource(uri: str, mime_type: str): Callable&lt;br&gt;+ tool(annotations: ToolAnnotations): Callable&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ run(): None&lt;/p&gt;" vertex="1">
+          <mxGeometry height="125" width="250" x="720" y="1081" as="geometry" />
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-39" edge="1" parent="1" source="OnrPNxh2HNQF9_gDTjA9-1" style="endArrow=open;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.313;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="LF30smXn3DmuQQ-nJ1hK-38" value="mcp">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="950" y="1220" as="sourcePoint" />
+            <mxPoint x="980" y="1290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-40" edge="1" parent="1" source="OnrPNxh2HNQF9_gDTjA9-1" style="endArrow=none;html=1;endSize=12;startArrow=diamond;startSize=14;startFill=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endFill=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.239;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" target="LF30smXn3DmuQQ-nJ1hK-43" value="BOZZE_IN_ATTESA">
+          <mxGeometry relative="1" x="0.2283" y="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1060" y="1390" as="sourcePoint" />
+            <mxPoint x="1240" y="1420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-41" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-40" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8646" as="geometry">
+            <mxPoint x="7" y="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-42" connectable="0" parent="LF30smXn3DmuQQ-nJ1hK-40" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.5261" as="geometry">
+            <mxPoint x="25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF30smXn3DmuQQ-nJ1hK-43" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#fad7ac;strokeColor=#b46504;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;dict&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;BozzaRichiesta&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Dipendente_id: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Dipendente_nome: str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Permesso_id: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Nome_sistema: str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Ambito_risorsa: str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Criticità: str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Azione: str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Stato: str = &quot;BOZZA&quot;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Gruppo_approvatore: str&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Data_creazione: str&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="210" width="190" x="1140" y="1440" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
