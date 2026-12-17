@@ -60,7 +60,7 @@
             <mxPoint x="310" y="380" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="MMWjhmJhC4S2RlWI_C2o-70" edge="1" parent="LruBxzVC48q4xUkSKKeg-6" source="MMWjhmJhC4S2RlWI_C2o-41" style="endArrow=none;endSize=6;dashed=1;html=1;rounded=0;labelPadding=0 4;startArrow=classic;startFill=1;endFill=0;exitX=0.97;exitY=0.654;exitDx=0;exitDy=0;exitPerimeter=0;labelBackgroundColor=none;" target="MMWjhmJhC4S2RlWI_C2o-42" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;div&gt;(conferma esplicita)&lt;/div&gt;">
+        <mxCell id="MMWjhmJhC4S2RlWI_C2o-70" edge="1" parent="LruBxzVC48q4xUkSKKeg-6" source="MMWjhmJhC4S2RlWI_C2o-41" style="endArrow=none;endSize=6;dashed=1;html=1;rounded=0;labelPadding=0 4;startArrow=classic;startFill=1;endFill=0;exitX=0.97;exitY=0.654;exitDx=0;exitDy=0;exitPerimeter=0;defaultLabelBackgroundColor=page;" target="MMWjhmJhC4S2RlWI_C2o-42" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&lt;div&gt;(conferma esplicita)&lt;/div&gt;">
           <mxGeometry relative="1" width="160" as="geometry">
             <mxPoint x="340" y="470" as="sourcePoint" />
             <mxPoint x="500" y="470" as="targetPoint" />
@@ -151,6 +151,16 @@
           <mxGeometry relative="1" width="160" as="geometry">
             <mxPoint x="90" y="200" as="sourcePoint" />
             <mxPoint x="323" y="655" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MMWjhmJhC4S2RlWI_C2o-90" edge="1" parent="1" source="MMWjhmJhC4S2RlWI_C2o-4" style="endArrow=none;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;curveGeometry=1;curved=1;entryX=0.05;entryY=0.22;entryDx=0;entryDy=0;entryPerimeter=0;" target="MMWjhmJhC4S2RlWI_C2o-8" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="200" />
+              <mxPoint x="135" y="665" />
+            </Array>
+            <mxPoint x="90" y="200" as="sourcePoint" />
+            <mxPoint x="352" y="665" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="MMWjhmJhC4S2RlWI_C2o-74" edge="1" parent="1" source="MMWjhmJhC4S2RlWI_C2o-8" style="endArrow=none;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;curveGeometry=1;curved=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="MMWjhmJhC4S2RlWI_C2o-5" value="">

@@ -3,6 +3,8 @@
 # La chiamata a modello è eseguita da litellm che si occupa di tradurre la chiamata in un formato 
 # comprensibile a diversi modelli. Si rimadna alla documentazione di litellm per maggiori informazioni.
 
+from dataclasses import dataclass
+from typing import Protocol, runtime_checkable
 from litellm import acompletion
 from dotenv import load_dotenv
 import os
@@ -10,6 +12,22 @@ import os
 # carica le variabili dal file .env
 # il .env deve essere nella stessa cartella di questo file
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+
+# Conteggio dei token di una singola chiamata, indipendente dalla libreria sottostante
+@dataclass(frozen = True)
+class UsoToken:
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+
+# Interfaccia che l'harness richiede ad un provider LLM. Qualsiasi classe che la rispetta
+# può sostituire LLMProvider senza modificare l'harness.
+@runtime_checkable
+class LLMClient(Protocol):
+    model: str
+    ultimo_uso: UsoToken | None
+
+    async def genera(self, messages: list[dict], tools: list[dict] | None) -> dict: ...
 
 class LLMProvider:
     # model, apikey e api_base vengono presi da un file .env oppure dalle variabili d'ambiente
@@ -20,7 +38,7 @@ class LLMProvider:
         self.apikey = apikey or os.getenv("LLM_API_KEY") or None
         # api_base: endpoint del modello (nel caso serva)
         self.apibase = apibase or os.getenv("LLM_API_BASE") or None
-        self.ultimo_uso = None
+        self.ultimo_uso: UsoToken | None = None
 
     async def genera(self, messages, tools):
         # chiamaata a litellm
@@ -30,7 +48,12 @@ class LLMProvider:
                                      api_key = self.apikey, api_base = self.apibase)
         msg = response.choices[0].message
         # token usati
-        self.ultimo_uso = getattr(response, "usage", None)
+        uso = getattr(response, "usage", None)
+        self.ultimo_uso = UsoToken(
+            prompt_tokens = getattr(uso, "prompt_tokens", 0) or 0,
+            completion_tokens = getattr(uso, "completion_tokens", 0) or 0,
+            total_tokens = getattr(uso, "total_tokens", 0) or 0
+        ) if uso else None
         # risposta generata
         res = {
             "role": "assistant",

@@ -29,6 +29,19 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
+@mcp.resource("kirin://ruoli", mime_type="application/json")
+def get_ruoli() -> str:
+    """Restituisce tutti i ruoli disponibili nel database"""
+    try:
+        with get_db() as conn:
+            rows = conn.cursor().execute("SELECT * FROM Ruoli").fetchall()
+            ret = json.dumps([dict(r) for r in rows], indent = 2)
+            log.info(f"[SERVER] Ruoli trovati da get_ruoli: \n{ret}\n")
+            return ret
+    except Exception as ex:
+        log.error("[ERRORE][SERVER] " + str(ex))
+        raise RuntimeError(str(ex))
+
 @mcp.resource("kirin://ruoli/{ruolo_id}", mime_type="application/json")
 def get_ruolo(ruolo_id: int) -> str:
     """Restituisce i dati di un singolo ruolo in base al suo ID"""
@@ -168,7 +181,7 @@ def calcola_delta_accessi(dipendente_id: int, ruoli_target: list[str] | None = N
         log.error("[ERRORE][SERVER] " + str(ex))
         raise RuntimeError(str(ex))
 
-@mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
+@mcp.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True))
 def prepara_richieste_accessi(dipendente_id: int, permessi_ids: list[str], azione: str = "CONCESSIONE"):
     """La preparazione delle richieste per gli accessi avviene in due fasi: una di salvataggio
     in memoria delle bozze e, in caso di conferma dell'utente, salvataggio nel database delle
@@ -176,7 +189,7 @@ def prepara_richieste_accessi(dipendente_id: int, permessi_ids: list[str], azion
     log.info("[SERVER] Inzio prepara_richieste_accessi.")       
     try:
         if not permessi_ids: 
-            return json.dumps({"error": "Non sono stati specificati i permessid a richiedere"})
+            return json.dumps({"error": "Non sono stati specificati i permessi da richiedere"})
         azione_up = azione.upper()
         if azione_up not in ("CONCESSIONE", "REVOCA"):
             return json.dumps({"error": "Azione non valida. Valori ammessi: 'CONCESSIONE', 'REVOCA'"})
@@ -235,7 +248,7 @@ def prepara_richieste_accessi(dipendente_id: int, permessi_ids: list[str], azion
             ris = {
                 "chiedi_conferma_utente": True,
                 "messaggio": (
-                    "Anteprima delle bozze (nessuna modifica salvara nel DB). "
+                    "Anteprima delle bozze (nessuna modifica salvata nel DB). "
                     "Mostra queste bozze all'utente raggruppate per Gruppo_approvatore "
                     "e attendi la sua conferma esplicita prima di procedere con l'inserimento."
                 ),
@@ -254,7 +267,7 @@ def prepara_richieste_accessi(dipendente_id: int, permessi_ids: list[str], azion
         log.error("[ERRORE][SERVER] " + str(ex))
         raise RuntimeError(str(ex))
 
-@mcp.tool(annotations=ToolAnnotations(read_only_hint=False))
+@mcp.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False))
 def conferma_richieste_accessi(dipendente_id: int) -> str:
     """Questa funzione è la seconda Fase 2 dell'inserimento delle richieste per gli accessi utente.
     Inserisce effettivamente nel database le bozze preparate nella Fase 1 
@@ -265,7 +278,7 @@ def conferma_richieste_accessi(dipendente_id: int) -> str:
         bozze = BOZZE_IN_ATTESA.get(dipendente_id)
         if not bozze:
             return json.dumps({
-                "error": f"Nessuna bozza in attesa di conferma per il il dipendente {dipendente_id}. "
+                "error": f"Nessuna bozza in attesa di conferma per il dipendente {dipendente_id}. "
                 "Devi prima chiamare 'prepara_richieste_accessi' e mostrare l'anteprima all'utente"
             }, indent = 2)
         with get_db() as conn:
@@ -301,7 +314,7 @@ def conferma_richieste_accessi(dipendente_id: int) -> str:
 @mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
 def verifica_offboarding(dipendente_id: int) -> str:
     """Restituisce i permessi attivi da revocare del dipendente con id uguale a dipendente_id,
-    ordinati per criticità descrescente"""
+    ordinati per criticità decrescente"""
     log.info("[SERVER] Inzio verifica_offboarding.")
     try:
         with get_db() as conn:

@@ -1,0 +1,27 @@
+====================================================================================================
+                                NUOVA SESSIONE - 2026-12-17 01:42:04                                
+====================================================================================================
+
+[01:42:04.257] #1 Sessione Avviata
+      Modello : gemini/gemini-3.5-flash-lite
+      Tool    : calcola_delta_accessi, prepara_richieste_accessi, conferma_richieste_accessi, verifica_offboarding, cerca_dipendente, visualizza_richieste_dipendente
+
+----------------------------------------------------------------------------------------------------
+
+[01:43:04.500] #2 Utente
+      Verifica i permessi mancanti di Francesca Conti e prepara le bozze di concessione
+
+[01:43:04.503] #3 T1 Richiesta al Modello (gemini/gemini-3.5-flash-lite)
+      Messaggi nel contesto: 2; tool offerti: 6
+      Ultimo messaggio inviato: [user]
+        Verifica i permessi mancanti di Francesca Conti e prepara le bozze di concessione
+
+[01:43:05.426] #4 T1 Risposta del Modello (923 ms; token: prompt 1472, completion 20, totale 1492)
+      -> richiede il tool 'cerca_dipendente'
+
+[01:43:05.426] #5 Ciclo Terminato: Budget massimo di token superato
+      Turni: 1; token totali: 1492 / 1000; durata totale: 924 ms
+
+[01:46:32.063] #6 Sessione Chiusa
+      Token totali sessione: prompt 1472, completion 20, totale 1492
+

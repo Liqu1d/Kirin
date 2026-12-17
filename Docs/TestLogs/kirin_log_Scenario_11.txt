@@ -1,0 +1,48 @@
+====================================================================================================
+                                NUOVA SESSIONE - 2026-12-17 01:25:47                                
+====================================================================================================
+
+[01:25:47.090] #1 Sessione Avviata
+      Modello : gemini/gemini-3.5-flash-lite
+      Tool    : calcola_delta_accessi, prepara_richieste_accessi, conferma_richieste_accessi, verifica_offboarding, cerca_dipendente, visualizza_richieste_dipendente
+
+----------------------------------------------------------------------------------------------------
+
+[01:25:50.146] #2 Utente
+      Cerca il dipendente Mario Bianchi e calcola il suo delta accessi
+
+[01:25:50.148] #3 T1 Richiesta al Modello (gemini/gemini-3.5-flash-lite)
+      Messaggi nel contesto: 2; tool offerti: 6
+      Ultimo messaggio inviato: [user]
+        Cerca il dipendente Mario Bianchi e calcola il suo delta accessi
+
+[01:25:51.257] #4 T1 Risposta del Modello (1108 ms; token: prompt 1469, completion 19, totale 1488)
+      -> richiede il tool 'cerca_dipendente'
+
+[01:25:51.257] #5 T1 Tool Invocato: cerca_dipendente
+      Parametri:
+        {
+          "nome": "Mario Bianchi"
+        }
+
+[01:25:51.273] #6 T1 Tool risultato: cerca_dipendente -> OK (16 ms)
+        {
+          "error": "Dipendente non trovato"
+        }
+
+[01:25:51.273] #7 T2 Richiesta al Modello (gemini/gemini-3.5-flash-lite)
+      Messaggi nel contesto: 4; tool offerti: 6
+      Ultimo messaggio inviato: [tool cerca_dipendente]
+        {
+          "error": "Dipendente non trovato"
+        }
+
+[01:25:52.126] #8 T2 Risposta del Modello (852 ms; token: prompt 1507, completion 33, totale 1540)
+      Non ho trovato alcun dipendente di nome "Mario Bianchi" nel database. Vuoi riprovare con un nome diverso o cercare tramite l'indirizzo email?
+
+[01:25:52.126] #9 Ciclo Terminato: risposta finale del modello
+      Turni: 2; token totali: 3028; durata totale: 1977 ms
+
+[01:26:46.283] #10 Sessione Chiusa
+      Token totali sessione: prompt 2976, completion 52, totale 3028
+

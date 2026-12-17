@@ -1,0 +1,27 @@
+====================================================================================================
+                                NUOVA SESSIONE - 2026-12-17 01:09:10                                
+====================================================================================================
+
+[01:09:10.148] #1 Sessione Avviata
+      Modello : gemini/gemini-3.5-flash-lite
+      Tool    : calcola_delta_accessi, prepara_richieste_accessi, conferma_richieste_accessi, verifica_offboarding, cerca_dipendente, visualizza_richieste_dipendente
+
+----------------------------------------------------------------------------------------------------
+
+[01:10:59.035] #2 Utente
+      Mostrami le previsioni meteo della prossima settimana
+
+[01:10:59.038] #3 T1 Richiesta al Modello (gemini/gemini-3.5-flash-lite)
+      Messaggi nel contesto: 2; tool offerti: 6
+      Ultimo messaggio inviato: [user]
+        Mostrami le previsioni meteo della prossima settimana
+
+[01:11:00.339] #4 T1 Risposta del Modello (1301 ms; token: prompt 1464, completion 40, totale 1504)
+      Non posso essere d'aiuto, in quanto la mia area di competenza riguarda esclusivamente la gestione dei permessi, dei ruoli aziendali e della governance degli accessi (RBAC).
+
+[01:11:00.339] #5 Ciclo Terminato: risposta finale del modello
+      Turni: 1; token totali: 1504; durata totale: 1301 ms
+
+[01:12:35.587] #6 Sessione Chiusa
+      Token totali sessione: prompt 1464, completion 40, totale 1504
+
