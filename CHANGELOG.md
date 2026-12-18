@@ -2,6 +2,14 @@
 
 Questo file contiene tutte le modifiche rilevanti.
 
+## [1.1.1] - 2026-12-18
+
+### Pulizia e documentazione
+- **Server MCP (Server/server.py)**:
+  - Rimosse le risorse MCP inutilizzate kirin://ruoli/{ruolo_id} (get_ruolo) e kirin://permessi/{permesso_id} (get_permesso).
+- **Documentazione (Docs/)**:
+  - Aggiornato il diagramma delle classi (Docs/Class diagram.drawio e Docs/Class diagram.png) rimuovendo le due risorse eliminate.
+
 ## [1.1.0] - 2026-12-17
 
 ### Novità e miglioramenti

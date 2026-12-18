@@ -1,7 +1,7 @@
 # Kirin
 Questo progetto consiste in un assistente AI per RBAC e governance degli accessi.
 
-Link alla release più recente: https://github.com/Liqu1d/Kirin/releases/tag/v1.1.0.
+Link alla release più recente: https://github.com/Liqu1d/Kirin/releases/latest
 ---
 
 ## Indice

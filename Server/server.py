@@ -42,23 +42,6 @@ def get_ruoli() -> str:
         log.error("[ERRORE][SERVER] " + str(ex))
         raise RuntimeError(str(ex))
 
-@mcp.resource("kirin://ruoli/{ruolo_id}", mime_type="application/json")
-def get_ruolo(ruolo_id: int) -> str:
-    """Restituisce i dati di un singolo ruolo in base al suo ID"""
-    try:
-        with get_db() as conn:
-            row = conn.cursor().execute("""SELECT * FROM Ruoli WHERE Ruolo_id = ?""", (ruolo_id,)).fetchone()
-            ret = ""
-            if row is None:
-                ret = json.dumps({"error": "Ruolo non trovato"}, indent=2)
-            else:
-                ret = json.dumps(dict(row))
-            log.info(f"[SERVER] Ruoli trovati da get_ruolo: \n{ret}\n")
-            return ret
-    except Exception as ex:
-        log.error("[ERRORE][SERVER] " + str(ex))
-        raise RuntimeError(str(ex))
-
 @mcp.resource("kirin://permessi", mime_type="application/json")
 def get_permessi() -> str:
     """Restituisce tutti i permessi disponibili nel database"""
@@ -67,23 +50,6 @@ def get_permessi() -> str:
             rows = conn.cursor().execute("SELECT * FROM Permessi").fetchall()
             ret = json.dumps([dict(r) for r in rows], indent = 2)
             log.info(f"[SERVER] Permessi trovati da get_permessi: \n{ret}\n")
-            return ret
-    except Exception as ex:
-        log.error("[ERRORE][SERVER] " + str(ex))
-        raise RuntimeError(str(ex))
-
-@mcp.resource("kirin://permessi/{permesso_id}", mime_type="application/json")
-def get_permesso(permesso_id: int) -> str:
-    """Restituisce i dati di un singolo permesso in base al suo ID"""
-    try:
-        with get_db() as conn:
-            row = conn.cursor().execute("""SELECT * FROM Permessi WHERE Permesso_id = ?""", (permesso_id,)).fetchone()
-            ret = ""
-            if row is None:
-                ret = json.dumps({"error": "Permesso non trovato"}, indent=2)
-            else:
-                ret = json.dumps(dict(row))
-            log.info(f"[SERVER] Permesso trovato da get_permesso: \n{ret}\n")
             return ret
     except Exception as ex:
         log.error("[ERRORE][SERVER] " + str(ex))
